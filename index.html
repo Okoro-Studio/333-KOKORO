@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>333 KOKORO — ♥</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23FE1B00' d='M12 21s-7.5-4.7-10-9.2C.5 8.6 2 5 5.4 5c2 0 3.4 1.1 4.6 2.7C11.3 6.1 12.6 5 14.6 5 18 5 19.5 8.6 22 11.8 19.5 16.3 12 21 12 21z'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23FE1B00' d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@300;400;500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
   :root{
     --ink:#0B0B0B;
@@ -27,7 +27,7 @@
     font-family:'Archivo',system-ui,sans-serif;
     font-weight:600;
     line-height:1.3;
-    overflow-x:hidden;
+    overflow-x:clip;
     -webkit-font-smoothing:antialiased;
   }
 
@@ -49,6 +49,14 @@
     background:repeating-linear-gradient(45deg,var(--ink) 0 14px,var(--blood) 14px 28px);
   }
 
+  /* ================= INTRO : cœur géant qui s'éclate ================= */
+  #intro{position:relative;height:200vh;background:var(--ink)}
+  .intro-stage{position:sticky;top:0;height:100vh;display:flex;align-items:center;
+    justify-content:center;overflow:hidden;background:var(--ink)}
+  .intro-heart{width:min(74vmin,560px);aspect-ratio:32/29.6;touch-action:pan-y}
+  .intro-heart svg{width:100%;height:100%;overflow:visible;display:block}
+  .intro-shard{transform-box:fill-box;transform-origin:center;will-change:transform,opacity}
+
   /* ================= NAV ================= */
   .nav{
     position:sticky;top:0;z-index:100;
@@ -56,7 +64,9 @@
     border-bottom:3px solid var(--blood);
   }
   .nav-in{display:flex;align-items:center;justify-content:space-between;height:64px;padding:0 28px}
-  .brand{font-family:'Anton',sans-serif;font-size:24px;letter-spacing:.04em;display:flex;align-items:center;gap:9px}
+  .brand{font-family:'Archivo',sans-serif;font-weight:700;font-size:22px;letter-spacing:.13em;
+    text-transform:uppercase;display:flex;align-items:center;gap:12px;line-height:1}
+  .brand .bw{white-space:nowrap}
   .brand .kj{color:var(--concrete);font-size:15px;opacity:.8}
   .nav-links{display:flex;align-items:center;gap:26px;font-size:12px;letter-spacing:.12em}
   .nav-links a{position:relative;padding:4px 0;transition:color .15s}
@@ -65,9 +75,9 @@
   .burger{display:none;background:none;border:0;color:var(--paper);font-size:22px;cursor:pointer}
 
   /* ---- logo heart ---- */
-  .logo-heart{width:22px;height:22px;display:inline-block;vertical-align:middle;fill:var(--blood)}
+  .logo-heart{width:22px;height:22px;display:inline-block;vertical-align:middle;fill:var(--blood);overflow:visible}
   .brand .logo-heart{animation:beat 1.9s ease-in-out infinite;transform-origin:center}
-  @keyframes beat{0%,100%{transform:scale(1)}12%{transform:scale(1.2)}24%{transform:scale(1)}36%{transform:scale(1.12)}48%{transform:scale(1)}}
+  @keyframes beat{0%,100%{transform:scale(1)}12%{transform:scale(1.16)}24%{transform:scale(1)}36%{transform:scale(1.09)}48%{transform:scale(1)}}
 
   /* ================= HERO ================= */
   .hero{
@@ -136,37 +146,9 @@
   .manifesto h2{font-family:'Anton',sans-serif;font-weight:400;text-transform:uppercase;
     font-size:clamp(40px,7.4vw,104px);line-height:.9;letter-spacing:-.01em}
   .manifesto h2 .mb{color:var(--blood)}
-
-  /* ---- manifesto layout w/ interactive heart ---- */
-  .mani-grid{display:grid;grid-template-columns:1fr auto;gap:56px;align-items:center}
   .mani-quote{font-family:'Space Mono',monospace;font-weight:700;
-    font-size:clamp(15px,1.55vw,19px);line-height:1.55;letter-spacing:.01em;margin-top:32px;
-    max-width:520px;border-left:3px solid var(--blood);padding-left:18px;color:var(--ink)}
-
-  /* ---- shatter heart ---- */
-  .heart-stage{position:relative;width:min(330px,74vw);aspect-ratio:200/180;
-    cursor:pointer;touch-action:manipulation;--c:0;flex:none}
-  .heart-stage svg{width:100%;height:100%;overflow:visible;display:block;
-    transform-origin:center;animation:hbeat 2.2s ease-in-out infinite}
-  .heart-stage:hover svg{animation-play-state:paused}
-  @keyframes hbeat{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
-  .shard{
-    transform-box:fill-box;transform-origin:center;
-    transform:translate(calc(var(--tx)*var(--c)),calc(var(--ty)*var(--c)))
-      rotate(calc(var(--rot)*var(--c)));
-    opacity:calc(1 - .3*var(--c));
-    transition:transform .55s cubic-bezier(.22,.85,.2,1),opacity .55s ease;
-    stroke:var(--ink);stroke-width:1.4;stroke-linejoin:round;
-  }
-  .s1{--tx:-36px;--ty:-22px;--rot:-16deg}
-  .s2{--tx:36px;--ty:-22px;--rot:16deg}
-  .s3{--tx:0px;--ty:-32px;--rot:-5deg}
-  .s4{--tx:-48px;--ty:14px;--rot:-11deg}
-  .s5{--tx:48px;--ty:14px;--rot:11deg}
-  .s6{--tx:-18px;--ty:50px;--rot:13deg}
-  .s7{--tx:18px;--ty:52px;--rot:-13deg}
-  .heart-hint{position:absolute;left:50%;bottom:-32px;transform:translateX(-50%);
-    white-space:nowrap;font-size:10px;letter-spacing:.16em;color:var(--blood);opacity:.7}
+    font-size:clamp(15px,1.55vw,19px);line-height:1.55;letter-spacing:.01em;margin-top:30px;
+    max-width:560px;border-left:3px solid var(--blood);padding-left:18px;color:var(--ink)}
 
   /* ============ PRODUCTS ============ */
   .products{background:var(--ink);color:var(--paper);padding:90px 0 110px;
@@ -272,7 +254,7 @@
   .foot-brand{font-family:'Anton',sans-serif;font-size:46px;letter-spacing:.02em;line-height:.9;
     display:flex;align-items:center;gap:12px}
   .foot-brand .kj{color:var(--concrete);font-size:24px;opacity:.8}
-  .foot-heart{width:38px;height:38px;fill:var(--blood)}
+  .foot-heart{width:34px;height:34px;fill:var(--blood);overflow:visible}
   .foot-cols{display:flex;gap:60px;flex-wrap:wrap}
   .foot-cols div{display:flex;flex-direction:column;gap:10px;font-family:'Space Mono',monospace;
     font-weight:700;font-size:12px;letter-spacing:.1em}
@@ -292,8 +274,6 @@
     .news .wrap{grid-template-columns:1fr}
     .manifesto .wrap{grid-template-columns:1fr}
     .manifesto .tag{writing-mode:horizontal-tb}
-    .mani-grid{grid-template-columns:1fr;gap:48px;justify-items:start}
-    .heart-stage{margin-top:8px}
   }
   @media(max-width:760px){
     .hero{min-height:560px}
@@ -313,7 +293,7 @@
 
   @media(prefers-reduced-motion:reduce){
     .ticker-track{animation:none}
-    .brand .logo-heart,.heart-stage svg{animation:none}
+    .brand .logo-heart{animation:none}
     *{transition:none!important}
     html{scroll-behavior:auto}
   }
@@ -322,10 +302,25 @@
 <body>
 <div class="grain" aria-hidden="true"></div>
 
+<!-- INTRO : cœur géant qui s'éclate au scroll -->
+<section id="intro" aria-label="333 KOKORO — entrée">
+  <div class="intro-stage">
+    <div class="intro-heart" id="introHeart">
+      <svg id="introSvg" viewBox="0 0 32 29.6" aria-hidden="true">
+        <defs>
+          <clipPath id="hClip"><path d="M23.6,0c-3.4,0-6.3,2.7-7.6,5.6C14.7,2.7,11.8,0,8.4,0C3.8,0,0,3.8,0,8.4c0,9.4,9.5,11.9,16,21.2c6.1-9.3,16-12,16-21.2C32,3.8,28.2,0,23.6,0z"/></clipPath>
+        </defs>
+        <path id="introBase" d="M23.6,0c-3.4,0-6.3,2.7-7.6,5.6C14.7,2.7,11.8,0,8.4,0C3.8,0,0,3.8,0,8.4c0,9.4,9.5,11.9,16,21.2c6.1-9.3,16-12,16-21.2C32,3.8,28.2,0,23.6,0z" fill="#E81800"></path>
+        <g id="introShards" clip-path="url(#hClip)"></g>
+      </svg>
+    </div>
+  </div>
+</section>
+
 <!-- NAV -->
 <nav class="nav">
   <div class="nav-in">
-    <a href="#top" class="brand">333 KOKORO <svg class="logo-heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.7-10-9.2C.5 8.6 2 5 5.4 5c2 0 3.4 1.1 4.6 2.7C11.3 6.1 12.6 5 14.6 5 18 5 19.5 8.6 22 11.8 19.5 16.3 12 21 12 21z"/></svg> <span class="kj">心</span></a>
+    <a href="#top" class="brand"><span class="bw">333 KOKORO</span> <svg class="logo-heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg> <span class="kj">心</span></a>
     <div class="nav-links">
       <a href="#collection">COLLECTION</a>
       <a href="#lookbook">LOOKBOOK</a>
@@ -376,23 +371,9 @@
 <section class="manifesto" id="manifeste">
   <div class="wrap">
     <div class="tag">// MANIFESTE 333</div>
-    <div class="mani-grid">
-      <div class="mani-copy">
-        <h2>LE CŒUR NE<br>DEMANDE PAS<br><span class="mb">LA PERMISSION.</span></h2>
-        <p class="mani-quote">« Parce que le cœur n'a pas besoin de raison pour avoir raison. »</p>
-      </div>
-      <div class="heart-stage" id="heartStage" role="img" aria-label="Cœur 333 qui se fragmente au passage de la souris">
-        <svg viewBox="0 0 200 180" aria-hidden="true">
-          <polygon class="shard s1" fill="#FE1B00" points="100,45 70,18 35,20 15,50 70,70"/>
-          <polygon class="shard s2" fill="#E81800" points="100,45 130,18 165,20 185,50 130,70"/>
-          <polygon class="shard s3" fill="#FF3A1F" points="100,45 70,70 100,95 130,70"/>
-          <polygon class="shard s4" fill="#D41500" points="15,50 20,80 60,120 100,95 70,70"/>
-          <polygon class="shard s5" fill="#FF2A12" points="185,50 180,80 140,120 100,95 130,70"/>
-          <polygon class="shard s6" fill="#C71400" points="60,120 100,165 100,95"/>
-          <polygon class="shard s7" fill="#F22000" points="140,120 100,165 100,95"/>
-        </svg>
-        <span class="heart-hint mono">PASSE LA SOURIS — OU DESCENDS ↓</span>
-      </div>
+    <div class="mani-copy">
+      <h2>LE CŒUR NE<br>DEMANDE PAS<br><span class="mb">LA PERMISSION.</span></h2>
+      <p class="mani-quote">« Parce que le cœur n'a pas besoin de raison pour avoir raison. »</p>
     </div>
   </div>
 </section>
@@ -452,7 +433,7 @@
 <footer>
   <div class="wrap">
     <div class="foot-top">
-      <div class="foot-brand">333 KOKORO <svg class="foot-heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.7-10-9.2C.5 8.6 2 5 5.4 5c2 0 3.4 1.1 4.6 2.7C11.3 6.1 12.6 5 14.6 5 18 5 19.5 8.6 22 11.8 19.5 16.3 12 21 12 21z"/></svg> <span class="kj">心</span></div>
+      <div class="foot-brand">333 KOKORO <svg class="foot-heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg> <span class="kj">心</span></div>
       <div class="foot-cols">
         <div>
           <h4>SUIVRE</h4>
@@ -555,29 +536,83 @@
     document.querySelector('.nav-links').style.borderLeft = '3px solid #FE1B00';
   });
 
-  // ---- shatter heart : réagit à la souris ET au scroll ----
+  // ================== INTRO : cœur géant fragmenté (fondu au scroll) ==================
   (function(){
-    var stage = document.getElementById('heartStage');
-    if(!stage) return;
-    var hover = 0, scrollC = 0;
-    var reduce = window.matchMedia('(prefers-reduced-motion:reduce)').matches;
-    function apply(){ stage.style.setProperty('--c', Math.max(hover, scrollC).toFixed(3)); }
-    stage.addEventListener('pointerenter', function(){ hover = 1; apply(); });
-    stage.addEventListener('pointerleave', function(){ hover = 0; apply(); });
+    var svg   = document.getElementById('introSvg');
+    var intro = document.getElementById('intro');
+    var group = document.getElementById('introShards');
+    var base  = document.getElementById('introBase');
+    if(!svg || !intro || !group) return;
+    var NS = 'http://www.w3.org/2000/svg';
+    var CX = 16, CY = 12.5;   // centre du cœur dans le viewBox 0 0 32 29.6
+    var HEART = "M23.6,0c-3.4,0-6.3,2.7-7.6,5.6C14.7,2.7,11.8,0,8.4,0C3.8,0,0,3.8,0,8.4c0,9.4,9.5,11.9,16,21.2c6.1-9.3,16-12,16-21.2C32,3.8,28.2,0,23.6,0z";
+    var p2d = new Path2D(HEART);
+    var ctx = document.createElement('canvas').getContext('2d');
+    function inHeart(x,y){ return ctx.isPointInPath(p2d, x, y); }
+
+    // grille de nœuds avec léger jitter (arêtes communes conservées → pas de trous)
+    var cell = 1.8, x0 = 0, x1 = 32, y0 = 0, y1 = 29.6;
+    var cols = Math.ceil((x1-x0)/cell), rows = Math.ceil((y1-y0)/cell);
+    var nodes = [];
+    for(var i=0;i<=cols;i++){
+      nodes[i] = [];
+      for(var j=0;j<=rows;j++){
+        nodes[i][j] = {
+          x: x0 + i*cell + (Math.random()-0.5)*cell*0.5,
+          y: y0 + j*cell + (Math.random()-0.5)*cell*0.5
+        };
+      }
+    }
+
+    var reds = ['#FE1B00','#E81800','#FF3A1F','#D41500','#FF2A12','#C71400','#F22000','#FF4524','#B81200'];
+    var shards = [];
+    function addTri(a,b,c){
+      var ccx=(a.x+b.x+c.x)/3, ccy=(a.y+b.y+c.y)/3;
+      if(!inHeart(ccx,ccy)) return;            // centroïde dans le cœur → couvre jusqu'aux bords (clip net)
+      var poly = document.createElementNS(NS,'polygon');
+      poly.setAttribute('points',
+        a.x.toFixed(2)+','+a.y.toFixed(2)+' '+
+        b.x.toFixed(2)+','+b.y.toFixed(2)+' '+
+        c.x.toFixed(2)+','+c.y.toFixed(2));
+      poly.setAttribute('fill', reds[(Math.random()*reds.length)|0]);
+      poly.setAttribute('class','intro-shard');
+      group.appendChild(poly);
+      var dx=ccx-CX, dy=ccy-CY, len=Math.sqrt(dx*dx+dy*dy)||1;
+      var mag = 13 + Math.random()*22 + len*0.7;     // unités viewBox (≈ ×17.5 à l'écran)
+      shards.push({
+        el: poly,
+        ex: dx/len*mag + (Math.random()-0.5)*7,
+        ey: dy/len*mag + (Math.random()-0.5)*7 + 8,  // léger biais gravité
+        rot:(Math.random()-0.5)*220
+      });
+    }
+    for(var i=0;i<cols;i++) for(var j=0;j<rows;j++){
+      var A=nodes[i][j], B=nodes[i+1][j], C=nodes[i+1][j+1], D=nodes[i][j+1];
+      addTri(A,B,C); addTri(A,C,D);
+    }
+
+    // --- fondu / éclatement piloté par le scroll ---
+    var p = 0, clipped = true, ticking = false;
+    function render(){
+      ticking = false;
+      if(p>0.0015 && clipped){ group.removeAttribute('clip-path'); clipped=false; }
+      else if(p<=0.0015 && !clipped){ group.setAttribute('clip-path','url(#hClip)'); clipped=true; }
+      for(var k=0;k<shards.length;k++){
+        var s = shards[k];
+        s.el.style.transform = 'translate('+(s.ex*p).toFixed(2)+'px,'+(s.ey*p).toFixed(2)+'px) rotate('+(s.rot*p).toFixed(2)+'deg)';
+        s.el.style.opacity = Math.max(0, 1 - p*1.35).toFixed(3);
+      }
+      if(base) base.style.opacity = (1 - Math.min(1, p*3.6)).toFixed(3);
+    }
     function onScroll(){
-      var r = stage.getBoundingClientRect();
-      var vh = window.innerHeight || document.documentElement.clientHeight;
-      var center = r.top + r.height/2;
-      // 0 quand le cœur est au centre de l'écran, monte vers 1 à mesure qu'on descend
-      var p = (vh*0.5 - center) / (vh*0.5);
-      scrollC = Math.max(0, Math.min(1, p));
-      apply();
+      var total = intro.offsetHeight - window.innerHeight;
+      var sc = Math.min(Math.max(-intro.getBoundingClientRect().top, 0), total);
+      var np = total>0 ? sc/total : 0;
+      if(np !== p){ p = np; if(!ticking){ ticking=true; requestAnimationFrame(render); } }
     }
-    if(!reduce){
-      window.addEventListener('scroll', onScroll, {passive:true});
-      window.addEventListener('resize', onScroll);
-      onScroll();
-    }
+    window.addEventListener('scroll', onScroll, {passive:true});
+    window.addEventListener('resize', onScroll);
+    render(); onScroll();
   })();
 </script>
 </body>
