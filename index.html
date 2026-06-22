@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>333 KOKORO — 心</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0B0B0B;
+    --paper:#F2F1EC;
+    --white:#FFFFFF;
+    --blood:#FE1B00;
+    --concrete:#C9C7C0;
+    --steel:#161616;
+    --line:#0B0B0B;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Archivo',system-ui,sans-serif;
+    font-weight:600;
+    line-height:1.3;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  /* ---- industrial grain overlay ---- */
+  .grain{
+    position:fixed;inset:0;z-index:9999;pointer-events:none;
+    opacity:.05;mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  ::selection{background:var(--blood);color:var(--white)}
+  a{color:inherit;text-decoration:none}
+
+  .mono{font-family:'Space Mono',monospace;font-weight:700;letter-spacing:.05em}
+  .wrap{max-width:1320px;margin:0 auto;padding:0 28px}
+
+  /* hazard stripe utility */
+  .hazard{
+    background:repeating-linear-gradient(45deg,var(--ink) 0 14px,var(--blood) 14px 28px);
+  }
+
+  /* ================= NAV ================= */
+  .nav{
+    position:sticky;top:0;z-index:100;
+    background:var(--ink);color:var(--paper);
+    border-bottom:3px solid var(--blood);
+  }
+  .nav-in{display:flex;align-items:center;justify-content:space-between;height:64px;padding:0 28px}
+  .brand{font-family:'Anton',sans-serif;font-size:24px;letter-spacing:.04em;display:flex;align-items:center;gap:10px}
+  .brand .kj{color:var(--blood);font-size:22px}
+  .nav-links{display:flex;align-items:center;gap:26px;font-size:12px;letter-spacing:.12em}
+  .nav-links a{position:relative;padding:4px 0;transition:color .15s}
+  .nav-links a:hover{color:var(--blood)}
+  .cart{background:var(--blood);color:var(--white);padding:8px 14px;letter-spacing:.1em}
+  .burger{display:none;background:none;border:0;color:var(--paper);font-size:22px;cursor:pointer}
+
+  /* ================= HERO ================= */
+  .hero{
+    position:relative;background:var(--ink);color:var(--paper);
+    overflow:hidden;border-bottom:3px solid var(--paper);min-height:660px;
+  }
+  .hero-figure{
+    position:absolute;top:0;right:0;bottom:0;width:44%;max-width:600px;z-index:1;
+    overflow:hidden;border-left:3px solid var(--blood);
+  }
+  .hero-figure img{width:100%;height:100%;object-fit:cover;object-position:50% 16%;display:block}
+  .hero-figure::after{content:"";position:absolute;inset:0;z-index:2;
+    background:linear-gradient(90deg,var(--ink) 0%,rgba(11,11,11,.62) 24%,transparent 58%)}
+  .hero-figtag{position:absolute;right:14px;bottom:14px;z-index:3;
+    font-size:11px;letter-spacing:.14em;color:var(--paper);
+    background:rgba(11,11,11,.7);padding:6px 10px;border-left:2px solid var(--blood)}
+  .hero-in{position:relative;z-index:2;padding:72px 28px 88px;max-width:1320px;margin:0 auto;
+    display:flex;align-items:flex-end;min-height:660px}
+  .hero-copy{max-width:640px;position:relative;z-index:3}
+  .eyebrow{font-family:'Space Mono',monospace;font-weight:700;font-size:13px;letter-spacing:.22em;
+    color:var(--blood);margin-bottom:34px;display:flex;align-items:center;gap:14px}
+  .eyebrow::before{content:"";width:54px;height:3px;background:var(--blood);display:block}
+  h1.title{
+    font-family:'Anton',sans-serif;font-weight:400;
+    font-size:clamp(58px,12.5vw,176px);line-height:.84;letter-spacing:-.01em;
+    text-transform:uppercase;
+  }
+  h1.title .red{color:var(--blood);position:relative;display:inline-block}
+  h1.title .box{
+    background:var(--blood);color:var(--ink);
+    padding:0 .12em;display:inline-block;transform:skewX(-7deg);
+  }
+  .hero-sub{max-width:520px;margin-top:34px;font-size:17px;font-weight:600;line-height:1.5;color:#d9d8d2}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:38px}
+  .btn{
+    font-family:'Space Mono',monospace;font-weight:700;font-size:13px;letter-spacing:.12em;
+    padding:18px 30px;border:3px solid var(--paper);cursor:pointer;
+    text-transform:uppercase;transition:transform .12s,background .15s,color .15s;
+    display:inline-flex;align-items:center;gap:10px;background:none;color:var(--paper);
+  }
+  .btn-fill{background:var(--blood);border-color:var(--blood);color:var(--white)}
+  .btn-fill:hover{transform:translate(-3px,-3px);box-shadow:6px 6px 0 var(--paper)}
+  .btn-ghost:hover{background:var(--paper);color:var(--ink);transform:translate(-3px,-3px)}
+  .hero-spec{
+    margin-top:40px;text-align:left;font-family:'Space Mono',monospace;font-weight:700;
+    font-size:12px;letter-spacing:.14em;color:#8d8b85;line-height:2.4;
+    border-left:3px solid var(--blood);padding-left:18px;
+  }
+  .hero-spec b{color:var(--paper);display:block}
+
+  /* ============ MARQUEE ============ */
+  .ticker{background:var(--blood);color:var(--ink);overflow:hidden;
+    border-bottom:3px solid var(--ink);white-space:nowrap}
+  .ticker-track{display:inline-flex;align-items:center;
+    font-family:'Anton',sans-serif;font-size:30px;letter-spacing:.04em;text-transform:uppercase;
+    padding:12px 0;animation:scroll 26s linear infinite}
+  .ticker-track span{padding:0 26px;display:inline-flex;align-items:center;gap:26px}
+  .ticker-track .dot{color:var(--white)}
+  @keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+  /* ============ MANIFESTO ============ */
+  .manifesto{background:var(--paper);padding:96px 0;position:relative}
+  .manifesto .wrap{display:grid;grid-template-columns:auto 1fr;gap:48px;align-items:start}
+  .manifesto .tag{font-family:'Space Mono',monospace;font-weight:700;font-size:12px;
+    letter-spacing:.18em;writing-mode:vertical-rl;color:var(--blood);padding-top:8px}
+  .manifesto h2{font-family:'Anton',sans-serif;font-weight:400;text-transform:uppercase;
+    font-size:clamp(40px,7.4vw,104px);line-height:.9;letter-spacing:-.01em}
+  .manifesto h2 .mb{color:var(--blood)}
+
+  /* ============ PRODUCTS ============ */
+  .products{background:var(--ink);color:var(--paper);padding:90px 0 110px;
+    border-top:3px solid var(--blood)}
+  .sec-head{display:flex;align-items:flex-end;justify-content:space-between;
+    flex-wrap:wrap;gap:18px;margin-bottom:48px}
+  .sec-head h2{font-family:'Anton',sans-serif;font-weight:400;text-transform:uppercase;
+    font-size:clamp(34px,5.2vw,72px);line-height:.9}
+  .sec-head .count{font-family:'Space Mono',monospace;font-weight:700;font-size:13px;
+    letter-spacing:.14em;color:var(--blood)}
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;background:var(--blood);
+    border:3px solid var(--blood)}
+  .card{background:var(--ink);display:flex;flex-direction:column;position:relative}
+  .ph{position:relative;aspect-ratio:3/4;overflow:hidden;background:var(--concrete);
+    display:flex;align-items:center;justify-content:center}
+  .ph .ph-kanji{font-family:'Anton',sans-serif;font-size:46%;color:#0b0b0b14;
+    position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    font-size:200px;line-height:1}
+  .ph .ph-tex{position:absolute;inset:0;opacity:.5;
+    background:repeating-linear-gradient(135deg,#00000010 0 2px,transparent 2px 9px)}
+  .ph .ph-tag{position:absolute;top:12px;left:12px;font-family:'Space Mono',monospace;
+    font-weight:700;font-size:11px;letter-spacing:.12em;background:var(--ink);color:var(--paper);
+    padding:5px 8px}
+  .ph .ph-mark{position:absolute;bottom:12px;right:12px;font-family:'Space Mono',monospace;
+    font-weight:700;font-size:10px;letter-spacing:.1em;color:#0b0b0b80}
+  .ph .mock{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:1;
+    object-fit:cover;object-position:center}
+  .ph .ph-tag,.ph .ph-mark{z-index:3}
+  .card:hover .mock{transform:scale(1.04);transition:transform .55s ease}
+  .ph .mock{transition:transform .55s ease}
+  .ph::after{content:"";position:absolute;inset:0;background:var(--blood);
+    opacity:0;mix-blend-mode:multiply;transition:opacity .2s}
+  .card:hover .ph::after{opacity:.85}
+  .card:hover .ph-kanji{color:#ffffff22}
+  .meta{padding:18px 16px 16px;display:flex;flex-direction:column;gap:4px;flex:1}
+  .meta .pname{font-family:'Anton',sans-serif;font-size:23px;text-transform:uppercase;letter-spacing:.01em}
+  .meta .pcode{font-family:'Space Mono',monospace;font-weight:700;font-size:11px;
+    letter-spacing:.12em;color:#8d8b85}
+  .meta .prow{margin-top:auto;display:flex;align-items:center;justify-content:space-between;
+    padding-top:16px}
+  .meta .price{font-family:'Space Mono',monospace;font-weight:700;font-size:16px}
+  .add{font-family:'Space Mono',monospace;font-weight:700;font-size:11px;letter-spacing:.1em;
+    background:var(--paper);color:var(--ink);border:0;padding:11px 16px;cursor:pointer;
+    text-transform:uppercase;transition:background .15s,color .15s}
+  .add:hover{background:var(--blood);color:var(--white)}
+  .add.added{background:var(--blood);color:var(--white)}
+
+  /* ============ LOOKBOOK ============ */
+  .lookbook{background:var(--paper);color:var(--ink);padding:90px 0 0;border-top:3px solid var(--blood)}
+  .lookbook .sec-head{margin-bottom:40px}
+  .lookbook .sec-head h2{font-family:'Anton',sans-serif;font-weight:400;text-transform:uppercase;
+    font-size:clamp(34px,5.2vw,72px);line-height:.9}
+  .lookbook .sec-head .count{font-family:'Space Mono',monospace;font-weight:700;font-size:13px;
+    letter-spacing:.14em;color:var(--blood)}
+  .look-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;background:var(--ink);
+    border-top:3px solid var(--ink)}
+  .look{position:relative;display:block;overflow:hidden;background:var(--ink);aspect-ratio:368/995}
+  .look img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease}
+  .look:hover img{transform:scale(1.05)}
+  .look::after{content:"";position:absolute;inset:0;background:var(--blood);opacity:0;
+    mix-blend-mode:multiply;transition:opacity .25s}
+  .look:hover::after{opacity:.22}
+  .look-cap{position:absolute;left:0;bottom:0;z-index:2;background:var(--ink);color:var(--paper);
+    font-size:11px;letter-spacing:.1em;padding:8px 12px}
+
+  /* ============ NEWSLETTER ============ */
+  .news{background:var(--blood);color:var(--ink);position:relative;overflow:hidden;
+    padding:104px 0;
+    clip-path:polygon(0 0,100% 4%,100% 100%,0 96%);}
+  .news-kanji{position:absolute;left:-2vw;top:50%;transform:translateY(-50%);
+    font-family:'Anton',sans-serif;font-size:90vh;line-height:.7;color:#0b0b0b12;
+    user-select:none;pointer-events:none;z-index:0}
+  .news .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;
+    gap:54px;align-items:center}
+  .news .tag{font-family:'Space Mono',monospace;font-weight:700;font-size:13px;
+    letter-spacing:.2em;margin-bottom:22px}
+  .news h2{font-family:'Anton',sans-serif;font-weight:400;text-transform:uppercase;
+    font-size:clamp(46px,7.6vw,108px);line-height:.86;letter-spacing:-.01em}
+  .news p.lead{margin-top:22px;max-width:440px;font-size:16px;font-weight:700;line-height:1.5}
+  .form{display:flex;flex-direction:column;gap:0;border:3px solid var(--ink);background:var(--ink)}
+  .form .field{display:flex;flex-wrap:wrap}
+  .form input{flex:1;min-width:200px;background:var(--ink);color:var(--paper);border:0;
+    font-family:'Space Mono',monospace;font-weight:700;font-size:16px;padding:24px 22px;
+    letter-spacing:.04em}
+  .form input::placeholder{color:#7d7b75}
+  .form input:focus{outline:3px solid var(--blood);outline-offset:-3px}
+  .form button{background:var(--paper);color:var(--ink);border:0;cursor:pointer;
+    font-family:'Space Mono',monospace;font-weight:700;font-size:14px;letter-spacing:.14em;
+    padding:24px 36px;text-transform:uppercase;transition:background .15s,color .15s}
+  .form button:hover{background:var(--blood);color:var(--white)}
+  .fine{font-family:'Space Mono',monospace;font-weight:400;font-size:11px;letter-spacing:.06em;
+    margin-top:16px;color:#0b0b0bcc}
+  .success{display:none;font-family:'Anton',sans-serif;text-transform:uppercase;
+    background:var(--ink);color:var(--paper);padding:30px 26px;font-size:24px;line-height:1.1;
+    border:3px solid var(--ink)}
+  .success span{color:var(--blood)}
+  .success.show{display:block}
+
+  /* ============ FOOTER ============ */
+  footer{background:var(--ink);color:var(--paper);padding:54px 0 34px}
+  .foot-top{display:flex;align-items:flex-start;justify-content:space-between;
+    flex-wrap:wrap;gap:30px;border-bottom:1px solid #2a2a2a;padding-bottom:30px}
+  .foot-brand{font-family:'Anton',sans-serif;font-size:46px;letter-spacing:.02em;line-height:.9}
+  .foot-brand .kj{color:var(--blood)}
+  .foot-cols{display:flex;gap:60px;flex-wrap:wrap}
+  .foot-cols div{display:flex;flex-direction:column;gap:10px;font-family:'Space Mono',monospace;
+    font-weight:700;font-size:12px;letter-spacing:.1em}
+  .foot-cols h4{color:var(--blood);font-family:'Space Mono',monospace;font-size:11px;
+    letter-spacing:.18em;margin-bottom:4px}
+  .foot-cols a:hover{color:var(--blood)}
+  .foot-bot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
+    padding-top:24px;font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.08em;
+    color:#7d7b75}
+
+  /* ============ RESPONSIVE ============ */
+  @media(max-width:980px){
+    .grid{grid-template-columns:repeat(2,1fr)}
+    .look-strip{grid-template-columns:repeat(2,1fr)}
+    .hero-figure{width:46%}
+    .hero-copy{max-width:520px}
+    .news .wrap{grid-template-columns:1fr}
+    .manifesto .wrap{grid-template-columns:1fr}
+    .manifesto .tag{writing-mode:horizontal-tb}
+  }
+  @media(max-width:760px){
+    .hero{min-height:560px}
+    .hero-in{min-height:560px}
+    .hero-figure{width:100%;max-width:none;border-left:0}
+    .hero-figure img{object-position:50% 12%}
+    .hero-figure::after{background:linear-gradient(180deg,rgba(11,11,11,.42) 0%,
+      rgba(11,11,11,.78) 56%,var(--ink) 100%)}
+    .hero-copy{max-width:none}
+  }
+  @media(max-width:640px){
+    .nav-links{display:none}
+    .burger{display:block}
+    .grid{grid-template-columns:1fr}
+    .ticker-track{font-size:22px}
+  }
+
+  @media(prefers-reduced-motion:reduce){
+    .ticker-track{animation:none}
+    *{transition:none!important}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-in">
+    <a href="#top" class="brand">333 KOKORO <span class="kj">心</span></a>
+    <div class="nav-links">
+      <a href="#collection">COLLECTION</a>
+      <a href="#lookbook">LOOKBOOK</a>
+      <a href="#manifeste">MANIFESTE</a>
+      <a href="#noyau">NEWSLETTER</a>
+      <a href="#collection" class="cart mono">PANIER [<span id="cartCount">0</span>]</a>
+    </div>
+    <button class="burger" id="burger" aria-label="Menu">≡</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="top">
+  <div class="hero-figure">
+    <img src="333-assets/look-333-01.jpg" alt="333 KOKORO — Hoodie Béton, collection SS26" loading="eager">
+    <span class="hero-figtag mono">心 / SS26 · 333-01</span>
+  </div>
+  <div class="hero-in">
+    <div class="hero-copy">
+      <div class="eyebrow">COLLECTION 333 // PRINTEMPS–ÉTÉ 26</div>
+      <h1 class="title">TON CŒUR<br>EST UNE<br><span class="box">ARME</span></h1>
+      <p class="hero-sub">Streetwear brut, coupé dans le béton. Pas de douceur, pas de pardon — juste de la tension portée à même la peau.</p>
+      <div class="hero-cta">
+        <a href="#collection" class="btn btn-fill">Acheter la collection →</a>
+        <a href="#manifeste" class="btn btn-ghost">Le manifeste</a>
+      </div>
+      <div class="hero-spec">
+        <b>ÉDITION 01</b>
+        心 / KOKORO<br>
+        <b>333 PIÈCES</b>
+        NUMÉROTÉES<br>
+        <b>47.4°N 8.5°E</b>
+        FAIT DANS LE BÉTON
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- TICKER -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <span>NÉ DU BÉTON <i class="dot">✶</i> 333 KOKORO <i class="dot">✶</i> 心 <i class="dot">✶</i> AUCUN PARDON <i class="dot">✶</i> SS26 <i class="dot">✶</i> ÉDITION LIMITÉE <i class="dot">✶</i></span>
+    <span>NÉ DU BÉTON <i class="dot">✶</i> 333 KOKORO <i class="dot">✶</i> 心 <i class="dot">✶</i> AUCUN PARDON <i class="dot">✶</i> SS26 <i class="dot">✶</i> ÉDITION LIMITÉE <i class="dot">✶</i></span>
+  </div>
+</div>
+
+<!-- MANIFESTO -->
+<section class="manifesto" id="manifeste">
+  <div class="wrap">
+    <div class="tag">// MANIFESTE 333</div>
+    <h2>LE BÉTON NE<br>DEMANDE PAS<br><span class="mb">LA PERMISSION.</span></h2>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products" id="collection">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>La collection</h2>
+      <div class="count">// 04 PIÈCES — EN STOCK</div>
+    </div>
+    <div class="grid" id="grid">
+      <!-- cards injected by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- LOOKBOOK -->
+<section class="lookbook" id="lookbook">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Lookbook SS26</h2>
+      <div class="count">// 心 — PORTÉ DANS LE BÉTON</div>
+    </div>
+  </div>
+  <div class="look-strip">
+    <a class="look" href="#collection"><img src="333-assets/look-333-01.jpg" alt="333-01 Hoodie Béton" loading="lazy"><span class="look-cap mono">333-01 · HOODIE BÉTON</span></a>
+    <a class="look" href="#collection"><img src="333-assets/look-333-02.jpg" alt="333-02 Veste Fracture" loading="lazy"><span class="look-cap mono">333-02 · VESTE FRACTURE</span></a>
+    <a class="look" href="#collection"><img src="333-assets/look-333-03.jpg" alt="333-03 Tee Noyau" loading="lazy"><span class="look-cap mono">333-03 · TEE NOYAU</span></a>
+    <a class="look" href="#collection"><img src="333-assets/look-333-04.jpg" alt="333-04 Cargo Sismique" loading="lazy"><span class="look-cap mono">333-04 · CARGO SISMIQUE</span></a>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="news" id="noyau">
+  <div class="news-kanji" aria-hidden="true">心</div>
+  <div class="wrap">
+    <div>
+      <div class="tag">// ACCÈS ANTICIPÉ</div>
+      <h2>REJOINS<br>LE NOYAU.</h2>
+      <p class="lead">Les drops 333 partent en quelques minutes. Inscris-toi pour passer la porte avant tout le monde.</p>
+    </div>
+    <div>
+      <form class="form" id="newsForm" novalidate>
+        <div class="field">
+          <input type="email" id="email" placeholder="ton@email.com" aria-label="Adresse e-mail" required>
+          <button type="submit">S'inscrire</button>
+        </div>
+      </form>
+      <div class="success" id="success">TU ES <span>DEDANS.</span><br>Surveille ta boîte.</div>
+      <p class="fine">PAS DE SPAM. QUE DES ARMES. DÉSINSCRIPTION À TOUT MOMENT.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">333<br>KOKORO <span class="kj">心</span></div>
+      <div class="foot-cols">
+        <div>
+          <h4>SUIVRE</h4>
+          <a href="#noyau">INSTAGRAM</a>
+          <a href="#noyau">TIKTOK</a>
+          <a href="#noyau">YOUTUBE</a>
+        </div>
+        <div>
+          <h4>MAISON</h4>
+          <a href="#collection">COLLECTION</a>
+          <a href="#manifeste">MANIFESTE</a>
+          <a href="#noyau">CONTACT</a>
+        </div>
+        <div>
+          <h4>LÉGAL</h4>
+          <a href="#noyau">LIVRAISON</a>
+          <a href="#noyau">RETOURS</a>
+          <a href="#noyau">CGV</a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bot">
+      <span>© 2026 333 KOKORO — 心 FAIT DANS LE BÉTON</span>
+      <a href="#top">RETOUR EN HAUT ↑</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // ---- product data ----
+  var products = [
+    {name:"HOODIE BÉTON",   code:"333-01", price:"€185", img:"333-assets/card-333-01.jpg"},
+    {name:"VESTE FRACTURE",  code:"333-02", price:"€290", img:"333-assets/card-333-02.jpg"},
+    {name:"TEE NOYAU",       code:"333-03", price:"€95",  img:"333-assets/card-333-03.jpg"},
+    {name:"CARGO SISMIQUE",  code:"333-04", price:"€240", img:"333-assets/card-333-04.jpg"}
+  ];
+
+  var grid = document.getElementById('grid');
+  products.forEach(function(p){
+    var card = document.createElement('article');
+    card.className = 'card';
+    card.innerHTML =
+      '<div class="ph">'+
+        '<img class="mock" src="'+p.img+'" alt="'+p.name+' — 333 KOKORO" loading="lazy">'+
+        '<div class="ph-tag mono">FIG // '+p.code+'</div>'+
+      '</div>'+
+      '<div class="meta">'+
+        '<div class="pname">'+p.name+'</div>'+
+        '<div class="pcode">RÉF. '+p.code+' — ÉD. LIMITÉE</div>'+
+        '<div class="prow">'+
+          '<span class="price">'+p.price+'</span>'+
+          '<button class="add" type="button">+ Ajouter</button>'+
+        '</div>'+
+      '</div>';
+    grid.appendChild(card);
+  });
+
+  // ---- cart counter ----
+  var count = 0;
+  var cartCount = document.getElementById('cartCount');
+  grid.addEventListener('click', function(e){
+    var btn = e.target.closest('.add');
+    if(!btn) return;
+    count++;
+    cartCount.textContent = count;
+    btn.textContent = '✓ Ajouté';
+    btn.classList.add('added');
+    setTimeout(function(){
+      btn.textContent = '+ Ajouter';
+      btn.classList.remove('added');
+    }, 1200);
+  });
+
+  // ---- newsletter ----
+  var form = document.getElementById('newsForm');
+  var email = document.getElementById('email');
+  var success = document.getElementById('success');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var v = email.value.trim();
+    if(!v || v.indexOf('@') < 1 || v.indexOf('.') < 0){
+      email.style.outline = '3px solid #0B0B0B';
+      email.focus();
+      return;
+    }
+    form.style.display = 'none';
+    success.classList.add('show');
+  });
+
+  // ---- mobile menu ----
+  document.getElementById('burger').addEventListener('click', function(){
+    document.querySelector('.nav-links').style.display = 'flex';
+    document.querySelector('.nav-links').style.position = 'absolute';
+    document.querySelector('.nav-links').style.flexDirection = 'column';
+    document.querySelector('.nav-links').style.top = '64px';
+    document.querySelector('.nav-links').style.right = '0';
+    document.querySelector('.nav-links').style.background = '#0B0B0B';
+    document.querySelector('.nav-links').style.padding = '20px 28px';
+    document.querySelector('.nav-links').style.gap = '18px';
+    document.querySelector('.nav-links').style.borderLeft = '3px solid #FE1B00';
+  });
+</script>
+</body>
+</html>
